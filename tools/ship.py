@@ -233,9 +233,23 @@ def check_support(release):
         if changed:
             stale.append("%d scripts are newer than the compiled ones (like %s)" % (len(changed), short(max(changed, key=os.path.getmtime), repo)))
 
-    # the fastfile's sources and the config it goes with
+    # the fastfiles' sources: the groups with zones of their own (the elixirs), the rest is support.ff's
     ff_source = os.path.join(repo, "ShieldConfig", "project-bo4", "fastfile", "support_ff")
-    changed = newer_than(walk(ff_source), os.path.getmtime(ff))
+    sources = list(walk(ff_source))
+    for group in ship.get("support_zones", []):
+        mine = [file for file in sources if any(fnmatch.fnmatch(short(file, ff_source), pattern) for pattern in group["sources"])]
+        sources = [file for file in sources if file not in set(mine)]
+        zones = [release.path(file) for file in group["zones"]]
+        missing = [file for file in zones if not os.path.isfile(file)]
+        if missing:
+            problems.append("support mod file not found: " + missing[0])
+            continue
+        changed = newer_than(mine, min(os.path.getmtime(file) for file in zones))
+        if changed:
+            stale.append("%d sources are newer than %s (like %s)" % (len(changed), os.path.basename(zones[0]), short(max(changed, key=os.path.getmtime), repo)))
+
+    # and the config they go with
+    changed = newer_than(sources, os.path.getmtime(ff))
     if changed:
         stale.append("%d fastfile sources are newer than support.ff (like %s)" % (len(changed), short(max(changed, key=os.path.getmtime), repo)))
     repo_config = os.path.join(repo, "ShieldConfig", "project-bo4", "fastfile", "T8ShieldSupport_FF", "config.json")

@@ -22,7 +22,20 @@
         "support_mod": "${GAME}/project-bo4/internals/T8ShieldSupport",
         "support_dev_mod": "${GAME}/project-bo4/mods/T8ShieldSupport",
         "support_ff": "${GAME}/project-bo4/zone/support.ff",
-        "support_config": "${GAME}/project-bo4/zone_mods/T8ShieldSupport_FF/config.json"
+        "support_config": "${GAME}/project-bo4/zone_mods/T8ShieldSupport_FF/config.json",
+        "support_zones": [
+            {
+                "zones": [
+                    "${GAME}/project-bo4/zone/support_elixirs.ff",
+                    "${GAME}/project-bo4/zone/support_elixirs_ui.ff",
+                    "${GAME}/project-bo4/zone/support_elixirs_zm.ff"
+                ],
+                "sources": [
+                    "support_elixirs*.zone", "elixirs/*", "vision/*", "gamedata/loot/*", "scripts/zm_common/bgbs/*",
+                    "images/shield_elixir_*", "images/shield_bo3_*", "images/ui_icon_elixirs_*", "images/ui_icon_shield_power_up_minigun.png"
+                ]
+            }
+        ]
     },
 
     "base_zip": [
