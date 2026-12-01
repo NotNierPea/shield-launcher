@@ -62,6 +62,13 @@
                 { "from": "${GAME}/project-bo4/zone/support_zm.ff", "to": "project-bo4/zone/support_zm.ff" },
                 { "from": "${GAME}/project-bo4/zone/support_zm.xpak", "to": "project-bo4/zone/support_zm.xpak" },
                 { "from": "${GAME}/project-bo4/package_index/support_zm.wni", "to": "project-bo4/package_index/support_zm.wni" },
+                { "from": "${GAME}/project-bo4/zone/support_elixirs.ff", "to": "project-bo4/zone/support_elixirs.ff" },
+                { "from": "${GAME}/project-bo4/package_index/support_elixirs.wni", "to": "project-bo4/package_index/support_elixirs.wni" },
+                { "from": "${GAME}/project-bo4/zone/support_elixirs_ui.ff", "to": "project-bo4/zone/support_elixirs_ui.ff" },
+                { "from": "${GAME}/project-bo4/package_index/support_elixirs_ui.wni", "to": "project-bo4/package_index/support_elixirs_ui.wni" },
+                { "from": "${GAME}/project-bo4/zone/support_elixirs_zm.ff", "to": "project-bo4/zone/support_elixirs_zm.ff" },
+                { "from": "${GAME}/project-bo4/zone/support_elixirs_zm.xpak", "to": "project-bo4/zone/support_elixirs_zm.xpak" },
+                { "from": "${GAME}/project-bo4/package_index/support_elixirs_zm.wni", "to": "project-bo4/package_index/support_elixirs_zm.wni" },
                 { "from": "${RELEASE}/project-bo4/music_manager/music/add your own musics here.txt", "to": "project-bo4/music_manager/music/add your own musics here.txt" }
             ]
         },
