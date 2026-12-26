@@ -24,7 +24,7 @@ namespace {
     constexpr UINT_PTR sound_timer = 2;
     constexpr const wchar_t* page_origin = L"https://launcher.shield";
 
-    // the splash icon, the page's own splash matches this size so the handoff is seamless
+    // the splash icon
     constexpr int splash_icon_size = 64;
 
     HWND main_window = nullptr;
@@ -782,7 +782,7 @@ namespace {
     }
 
     void setup_webview() {
-        // transparent, so the window's splash shows through until the page plays its intro
+        // transparent, so the window's splash shows through until the page is ready
         ComPtr<ICoreWebView2Controller2> controller2;
         if (SUCCEEDED(controller.As(&controller2)))
             controller2->put_DefaultBackgroundColor({ 0, 0, 0, 0 });
