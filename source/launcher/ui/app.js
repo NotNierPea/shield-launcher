@@ -29,7 +29,7 @@ function toast(text, isError) {
   el.classList.toggle("error", !!isError);
   el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), isError ? 6000 : 2800);
+  toastTimer = setTimeout(() => el.classList.remove("show"), isError ? Math.max(6000, text.length * 90) : 2800);
 }
 
 function setName(name) {
