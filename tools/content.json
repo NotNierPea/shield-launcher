@@ -34,6 +34,10 @@
                     "support_elixirs*.zone", "elixirs/*", "vision/*", "gamedata/loot/*", "scripts/zm_common/bgbs/*",
                     "images/shield_elixir_*", "images/shield_bo3_*", "images/ui_icon_elixirs_*", "images/ui_icon_shield_power_up_minigun.png"
                 ]
+            },
+            {
+                "zones": [ "${GAME}/project-bo4/zone/support_ui.ff" ],
+                "sources": [ "support_ui.zone", "images/mod_manager_*", "images/mm_prev_*", "images/shield_mm_*" ]
             }
         ]
     },
