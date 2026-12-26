@@ -1,5 +1,6 @@
 #include "std_include.hpp"
 #include "dll_loading.hpp"
+#include "content_update.hpp"
 #include <Windows.h>
 #include <TlHelp32.h>
 #include <filesystem>
@@ -286,7 +287,7 @@ namespace DllLoading {
         return Result::Success;
     }
 
-    Result extractExe(const std::string& gameDir) {
+    Result extractExe(const std::string& gameDir, std::string& error) {
         if (gameDir.empty()) {
             return Result::InvalidGamePath;
         }
@@ -331,35 +332,14 @@ namespace DllLoading {
             return Result::Success;
         }
 
-        try {
-            std::string extractCmd = "powershell -Command \"";
-            extractCmd += "Expand-Archive -Path '" + zipPath.string() + "' -DestinationPath '" + gamePath.string() + "' -Force";
-            extractCmd += "\"";
-
-            std::cout << "Executing extraction command: " << extractCmd << std::endl;
-
-            int result = system(extractCmd.c_str());
-            if (result != 0) {
-                std::cout << "Extraction failed with code: " << result << std::endl;
-                return Result::ZipError;
-            }
-
-            if (!fs::exists(gameExePath)) {
-                std::cout << "Exe was not extracted successfully" << std::endl;
-                return Result::FileNotFound;
-            }
-
-            std::cout << "Extraction successful" << std::endl;
-            return Result::Success;
-        }
-        catch (const std::exception& e) {
-            std::cout << "Exception: " << e.what() << std::endl;
+        // not powershell: wine's does nothing and says it worked
+        if (!content::extract_file(zipPath, "BlackOps4.exe", gameExePath, error)) {
+            std::cout << "Extraction failed: " << error << std::endl;
             return Result::ZipError;
         }
-        catch (...) {
-            std::cout << "Unknown exception" << std::endl;
-            return Result::ZipError;
-        }
+
+        std::cout << "Extraction successful" << std::endl;
+        return Result::Success;
     }
 
     void cleanupDllsAfterGame() {

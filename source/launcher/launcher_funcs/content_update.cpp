@@ -1350,6 +1350,54 @@ namespace content {
         return true;
     }
 
+    bool extract_file(const fs::path& zip, const std::string& name, const fs::path& dest, std::string& error) {
+        const std::string zip_name = to_utf8(zip.filename());
+        std::vector<uint8_t> data;
+        if (!read_bytes(zip, data)) {
+            error = "Couldn't read " + zip_name + ".";
+            return false;
+        }
+
+        std::vector<zip_item> items;
+        std::vector<uint8_t> bytes;
+        bool good = zip_items(data, items, error);
+        auto item = std::find_if(items.begin(), items.end(), [&](const zip_item& entry) { return entry.name == name; });
+        if (!good || item == items.end() || !zip_read(data, *item, bytes, error)) {
+            logger::write(logger::LOG_LEVEL_WARN, logger::LOG_LABEL_UPDATE, "[CONTENT] %s: %s", zip_name.c_str(), good && item == items.end() ? "file not in it" : error.c_str());
+            error = zip_name + " is damaged. Press Verify files, then try again.";
+            return false;
+        }
+
+        fs::path fresh = dest;
+        fresh += ".new";
+        std::error_code ec;
+        {
+            std::ofstream out(fresh, std::ios::binary | std::ios::trunc);
+            out.write(reinterpret_cast<const char*>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
+            out.close();
+            if (!out.good()) {
+                error = "Couldn't write " + name + ". Check the free disk space, or run the launcher as administrator.";
+                fs::remove(fresh, ec);
+                return false;
+            }
+        }
+
+        if (file_crc(fresh) != item->crc) {
+            error = antivirus_error(name);
+            fs::remove(fresh, ec);
+            return false;
+        }
+
+        if (!MoveFileExW(fresh.c_str(), dest.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
+            DWORD code = GetLastError();
+            error = is_antivirus_code(code) ? antivirus_error(name)
+                : "Couldn't replace " + name + ": " + system_error(code) + " Close the game, or run the launcher as administrator.";
+            fs::remove(fresh, ec);
+            return false;
+        }
+        return true;
+    }
+
     void cleanup_old_launcher() {
         fs::path old = launcher_exe();
         old += ".old";

@@ -99,6 +99,9 @@ namespace content
     // swaps in the manifest's launcher, the caller starts it and exits
     bool update_launcher(const status& current, const progress_fn& progress, const std::atomic<bool>& cancel, std::string& error);
 
+    // one file of a zip into dest, checked before it replaces the old one
+    bool extract_file(const std::filesystem::path& zip, const std::string& name, const std::filesystem::path& dest, std::string& error);
+
     // removes the exe a self-update left behind
     void cleanup_old_launcher();
 

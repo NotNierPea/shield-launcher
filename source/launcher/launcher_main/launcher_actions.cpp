@@ -495,9 +495,10 @@ namespace launcher {
 
                 progress(50, "Preparing BlackOps4.exe");
 
-                auto exe_result = DllLoading::extractExe(current.string());
+                std::string exe_error;
+                auto exe_result = DllLoading::extractExe(current.string(), exe_error);
                 if (exe_result != DllLoading::Result::Success) {
-                    done(false, extraction_error(exe_result, "Required files not found! Make sure exe.zip exists in the launcher directory."));
+                    done(false, !exe_error.empty() ? exe_error : extraction_error(exe_result, "Required files not found! Make sure exe.zip exists in the launcher directory."));
                     return;
                 }
             }
